@@ -1,0 +1,35 @@
+
+<div class="card">
+  <div class="card-body">
+
+    <div class="d-flex justify-content-between mb-3">
+      <app-search
+        [searchTerm]="searchTerm"
+        (searchChange)="searchProduct($event)">
+      </app-search>
+
+      <button class="btn btn-secondary btn-sm"
+              (click)="navigateToAddOrder()">
+        Add Product
+      </button>
+    </div>
+
+    <div *ngIf="showSuccessAlert"
+         #alertContainer
+         class="alert alert-success">
+      {{ notificationMessage }}
+    </div>
+
+  <app-data-table
+      [columns]="tableConfig"
+      [data]="orderList"
+      [isLoading]="isLoading"
+      [pageNumber]="pageNumber"
+      [pageSize]="pageSize"
+      [count]="count"
+      [paginationConfig]="paginationConfig"
+      (navigateToEdit)="navigateToEditOrder($event)"
+      (deleteItem)="confirmDelete($event)">
+    </app-data-table>
+  </div>
+</div>

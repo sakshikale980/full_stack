@@ -1,0 +1,83 @@
+<div class="card shadow-sm">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <h4 class="mb-0">
+      {{ isEditMode ? 'Update Order' : 'Add Order' }}
+    </h4>
+
+    <button class="btn btn-secondary btn-sm" (click)="navigateBack()">
+      <i class="bi bi-arrow-left-circle"></i>
+      Back To List
+    </button>
+  </div>
+
+  <div class="card-body">
+
+    <!-- Alert -->
+    <div
+      #alertContainer
+      class="alert d-flex align-items-center mb-3"
+      *ngIf="showSuccessAlert">
+      {{ notificationMessage }}
+    </div>
+
+    <form [formGroup]="orderForm">
+
+      <!-- User ID -->
+      <div class="mb-3">
+        <label class="form-label fw-bold">
+          User ID <span class="text-danger">*</span>
+        </label>
+        <input
+          type="text"
+          class="form-control"
+          placeholder="Enter user id"
+          formControlName="userId" />
+        <div *ngIf="submitted && fc['userId'].errors" class="text-danger small">
+          User ID is required.
+        </div>
+      </div>
+
+      <!-- Product IDs -->
+      <div class="mb-3">
+        <label class="form-label fw-bold">
+          Product IDs <span class="text-danger">*</span>
+        </label>
+        <input
+          type="text"
+          class="form-control"
+          placeholder="Comma separated product ids"
+          formControlName="productIds" />
+        <div *ngIf="submitted && fc['productIds'].errors" class="text-danger small">
+          Product IDs are required.
+        </div>
+      </div>
+
+      <!-- Total Amount -->
+      <div class="mb-3">
+        <label class="form-label fw-bold">
+          Total Amount <span class="text-danger">*</span>
+        </label>
+        <input
+          type="number"
+          class="form-control"
+          placeholder="Enter total amount"
+          formControlName="totalAmount" />
+        <div *ngIf="submitted && fc['totalAmount'].errors" class="text-danger small">
+          Total amount is required.
+        </div>
+      </div>
+
+      <!-- Action Button -->
+      <div class="d-flex justify-content-end">
+        <button
+          type="button"
+          class="btn btn-secondary"
+          [disabled]="loading"
+          (click)="onSubmit()">
+          {{ isEditMode ? 'Update' : 'Submit' }}
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>
